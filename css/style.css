@@ -32,6 +32,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 6%;
+  position: relative;
 }
 
 .brand {
@@ -76,9 +77,22 @@ body {
   text-underline-offset: 6px;
 }
 
-/* Fix: keep Contact Us pill button text white */
+/* Keep Contact Us pill button text white */
 .nav-links a.btn-dark {
   color: var(--surface-white);
+}
+
+/* Mobile Hamburger Button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  border-radius: 10px;
+  padding: 0.45rem;
+  cursor: pointer;
+  color: var(--ink);
+  align-items: center;
+  justify-content: center;
 }
 
 /* Pill Buttons */
@@ -190,8 +204,13 @@ body.night-mode {
 
 body.night-mode .nav-links a,
 body.night-mode .brand,
-body.night-mode .hero-desc {
+body.night-mode .hero-desc,
+body.night-mode .nav-toggle {
   color: #e5e2de;
+}
+
+body.night-mode .nav-toggle {
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 body.night-mode .nav-links a.btn-dark {
@@ -471,7 +490,42 @@ body.night-mode .filter-btn.active {
   .feature-grid {
     justify-content: center;
   }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
   .nav-links {
     display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 6%;
+    right: 6%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(15, 15, 15, 0.08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    z-index: 1000;
+  }
+
+  body.night-mode .nav-links {
+    background: rgba(20, 22, 26, 0.95);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    text-align: center;
   }
 }
