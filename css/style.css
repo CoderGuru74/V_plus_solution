@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-stone: #cbbeb2;
+  --bg-stone-light: #e5dbd1;
+  --ink: #0f0f0f;
+  --ink-muted: #4a4540;
+  --accent-red: #e53935;
+  --surface-white: #ffffff;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 72% 48%, #f1ebe5 0%, var(--bg-stone) 55%, #bfb1a4 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 6%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-dot {
+  width: 24px;
+  height: 24px;
+  background: var(--accent-red);
+  color: #fff;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Fix: keep Contact Us pill button text white */
+.nav-links a.btn-dark {
+  color: var(--surface-white);
+}
+
+/* Pill Buttons */
+.btn-pill {
+  padding: 0.65rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--surface-white);
+}
+
+.btn-light {
+  background: var(--surface-white);
+  color: var(--ink);
+}
+
+/* Hero Two-Column Layout */
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  padding: 2rem 6%;
+  gap: 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.hero-brand-sub {
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  margin: 0.6rem 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.hero-desc {
+  max-width: 400px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+}
+
+/* 3+2 Minimalist Icon Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 1.5rem 2.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Right Side Live Camera */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.camera-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cam-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* IR Night Mode Theme */
+body.night-mode {
+  background: radial-gradient(circle at 72% 48%, #262930 0%, #14161a 60%, #0d0e11 100%);
+  color: #f3f1ee;
+}
+
+body.night-mode .nav-links a,
+body.night-mode .brand,
+body.night-mode .hero-desc {
+  color: #e5e2de;
+}
+
+body.night-mode .nav-links a.btn-dark {
+  background: var(--surface-white);
+  color: var(--ink);
+}
+
+body.night-mode .icon-strip {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+body.night-mode .filter-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #f3f1ee;
+}
+
+body.night-mode .filter-btn.active {
+  background: var(--surface-white);
+  color: var(--ink);
+  border-color: var(--surface-white);
+}
+
+/* Bottom Strip */
+.bottom-bar {
+  padding: 1.5rem 6% 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.icon-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(15, 15, 15, 0.08);
+}
+
+.bottom-cta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cta-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Shared Inner Page Layout */
+.page-container {
+  flex: 1;
+  padding: 2.5rem 6% 4rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-header {
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.page-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 22px;
+  padding: 1.75rem;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Stats / Milestones */
+.stat-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Filter Pills */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(15, 15, 15, 0.16);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--ink);
+  color: var(--surface-white);
+  border-color: var(--ink);
+}
+
+/* Product Cards */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.product-icon-box {
+  height: 160px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f3ede7, #d7cbc0);
+  display: grid;
+  place-items: center;
+}
+
+.product-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.product-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.product-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* Estimator */
+.estimator-box {
+  margin-top: 2.5rem;
+}
+
+.range-row {
+  margin: 1.25rem 0;
+}
+
+.range-row label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.5rem;
+}
+
+.range-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ink);
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 15, 15, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--ink);
+  background: #fff;
+}
+
+/* FAQ Accordion */
+.faq-item {
+  border-bottom: 1px solid rgba(15, 15, 15, 0.12);
+  padding: 1rem 0;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 180px;
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    text-align: center;
+  }
+  .hero-desc {
+    margin: 0 auto 2rem;
+  }
+  .feature-grid {
+    justify-content: center;
+  }
+  .nav-links {
+    display: none;
+  }
+}

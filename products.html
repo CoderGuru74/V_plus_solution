@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — V Plus Solutions</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="V Plus Solutions" style="height: 36px; width: auto;" />
+      <span>V Plus Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="btn-pill btn-dark">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <main class="page-container">
+    <section class="page-header">
+      <div class="hero-eyebrow"><i data-lucide="box" size="18"></i><span>Hardware Catalog</span></div>
+      <h1 class="page-title">Precision hardware, seamless design.</h1>
+      <p class="page-subtitle">Explore our range of 4K cameras, biometric access controls, and encrypted smart hubs.</p>
+    </section>
+
+    <div class="filter-bar" id="productFilterBar"></div>
+    <section class="grid-3" id="productGrid"></section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-cta-row">
+      <span style="font-size: 0.85rem; color: var(--ink-muted);">© 2026 V Plus Solutions. All rights reserved.</span>
+      <div class="cta-group">
+        <a href="services.html" class="btn-pill btn-light">Our Services</a>
+        <a href="contact.html" class="btn-pill btn-dark">Get a Quote</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let activeCat = 'all';
+    let allCats = [];
+    let allProds = [];
+
+    async function initStorefront() {
+      const [{ data: cats = [] }, { data: prods = [] }] = await Promise.all([
+        window.db.from('categories').select('*').order('name'),
+        window.db.from('products').select('*').order('created_at', { ascending: false })
+      ]);
+      allCats = cats;
+      allProds = prods;
+      renderStorefront();
+    }
+
+    function renderStorefront() {
+      const bar = document.getElementById('productFilterBar');
+      const grid = document.getElementById('productGrid');
+
+      bar.innerHTML =
+        `<button class="filter-btn ${activeCat === 'all' ? 'active' : ''}" onclick="setCat('all')">All Products</button>` +
+        allCats.map(c => `<button class="filter-btn ${activeCat === c.name ? 'active' : ''}" onclick="setCat('${c.name}')">${c.name}</button>`).join('');
+
+      const filtered = activeCat === 'all' ? allProds : allProds.filter(p => p.category === activeCat);
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(p => `
+          <article class="glass-card product-card">
+            <div class="product-icon-box" style="overflow:hidden;">
+              ${p.image_url
+                ? `<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" />`
+                : `<i data-lucide="box" size="46"></i>`}
+            </div>
+            <div>
+              <span class="product-tag">${p.category}</span>
+              <h3 class="product-name">${p.name}</h3>
+              <p class="page-subtitle" style="font-size:0.88rem;">${p.description}</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="product-price">₹${Number(p.price).toLocaleString('en-IN')}</span>
+              <a href="contact.html" class="btn-pill btn-dark">Inquire</a>
+            </div>
+          </article>`).join('')
+        : `<p class="page-subtitle">No products in this category yet.</p>`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.setCat = (cat) => {
+      activeCat = cat;
+      renderStorefront();
+    };
+
+    initStorefront();
+  </script>
+</body>
+</html>

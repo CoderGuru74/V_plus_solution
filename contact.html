@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — V Plus Solutions</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="V Plus Solutions" style="height: 36px; width: auto;" />
+      <span>V Plus Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="btn-pill btn-dark">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <main class="page-container">
+    <section class="page-header">
+      <div class="hero-eyebrow"><i data-lucide="mail" size="18"></i><span>Get in Touch</span></div>
+      <h1 class="page-title">Let’s secure your space.</h1>
+      <p class="page-subtitle">Request a free site survey, custom quotation, or technical support from our team.</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="glass-card">
+        <h3 style="margin-bottom: 1.25rem;">Send a Message</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input class="form-input" type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email or Phone</label>
+            <input class="form-input" type="text" id="email" placeholder="you@example.com / +91..." required />
+          </div>
+          <div class="form-group">
+            <label for="service">Interested In</label>
+            <select class="form-input" id="service">
+              <option>Home CCTV Setup</option>
+              <option>Office / Commercial Security</option>
+              <option>Smart Locks &amp; Access Control</option>
+              <option>Annual Maintenance (AMC)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea class="form-input" id="message" rows="4" placeholder="Tell us about your property and requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-pill btn-dark">Request Consultation</button>
+          <p id="formSuccess" style="display:none; margin-top:0.85rem; font-size:0.9rem; font-weight:600;"></p>
+        </form>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Contact Details</h3>
+          <p class="page-subtitle" style="font-size:0.94rem; margin-bottom:0.5rem;"><strong>Email:</strong> hello@vplussolutions.in</p>
+          <p class="page-subtitle" style="font-size:0.94rem; margin-bottom:0.5rem;"><strong>Phone:</strong> +91 98765 43210</p>
+          <p class="page-subtitle" style="font-size:0.94rem;"><strong>Hours:</strong> Mon – Sat, 9:30 AM – 7:00 PM</p>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom: 0.5rem;">FAQ</h3>
+          <div class="faq-item">
+            <button class="faq-question">Do I need a monthly cloud subscription? <i data-lucide="chevron-down" size="18"></i></button>
+            <div class="faq-answer">No. All cameras support encrypted local storage via the Core Hub NVR with no mandatory monthly fees.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">How long does installation take? <i data-lucide="chevron-down" size="18"></i></button>
+            <div class="faq-answer">Most residential setups (4–6 cameras) are completed in a single day with concealed wiring and app setup.</div>
+          </div>
+          <div class="faq-item" style="border-bottom:none;">
+            <button class="faq-question">Do you offer a hardware warranty? <i data-lucide="chevron-down" size="18"></i></button>
+            <div class="faq-answer">Yes, every V Plus Solutions device includes a standard 2-year replacement warranty.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-cta-row">
+      <span style="font-size: 0.85rem; color: var(--ink-muted);">© 2026 V Plus Solutions. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const name = document.getElementById('name').value.trim();
+        const contact = document.getElementById('email').value.trim();
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value.trim();
+
+        const { error } = await window.db.from('inquiries').insert([
+          { name, contact, service, message }
+        ]);
+
+        if (error) {
+          formSuccess.style.color = '#e53935';
+          formSuccess.textContent = 'Could not send message. Please try again.';
+        } else {
+          formSuccess.style.color = 'inherit';
+          formSuccess.textContent = `Thanks, ${name}! Our team will reach out shortly to confirm your consultation.`;
+          contactForm.reset();
+        }
+
+        formSuccess.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Consultation';
+      });
+    }
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

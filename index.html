@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V Plus Solutions — Smart Home Security</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="V Plus Solutions" style="height: 36px; width: auto;" />
+      <span>V Plus Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="btn-pill btn-dark">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <main class="hero">
+    <section>
+      <div class="hero-eyebrow">
+        <i data-lucide="shield-check" size="18"></i>
+        <span>Smart Security Ecosystem</span>
+      </div>
+      <h1 class="hero-title">Welcome<br>Home</h1>
+      <div class="hero-brand-sub">V Plus Solutions</div>
+      <p class="hero-desc">
+        Precision-engineered cameras, access control, and encrypted local storage designed to protect every corner of your space.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-item"><i data-lucide="eye"></i><span>4K Vision</span></div>
+        <div class="feature-item"><i data-lucide="cpu"></i><span>Edge AI</span></div>
+        <div class="feature-item"><i data-lucide="lock"></i><span>Encrypted</span></div>
+        <div class="feature-item"><i data-lucide="wifi"></i><span>Dual-Band</span></div>
+        <div class="feature-item"><i data-lucide="bell"></i><span>Instant Alerts</span></div>
+      </div>
+    </section>
+
+    <section class="hero-visual">
+      <div class="camera-stage">
+        <svg id="liveCamera" viewBox="0 0 360 440" width="100%" style="max-width: 420px; filter: drop-shadow(0 35px 45px rgba(0,0,0,0.22));">
+          <!-- Metallic Base -->
+          <ellipse cx="180" cy="395" rx="95" ry="22" fill="#9ea3a8" />
+          <rect x="85" y="360" width="190" height="35" rx="12" fill="url(#metalGrad)" />
+          <ellipse cx="180" cy="360" rx="95" ry="22" fill="#d7dce0" />
+
+          <!-- White Capsule Body -->
+          <rect x="82" y="36" width="196" height="318" rx="98" fill="url(#bodyGrad)" />
+
+          <!-- Inner Black Glass Faceplate -->
+          <rect x="110" y="64" width="140" height="236" rx="70" fill="#111214" />
+
+          <!-- Main Lens Ring -->
+          <circle cx="180" cy="156" r="52" fill="#1f2124" stroke="#3a3d42" stroke-width="3" />
+          <circle id="lensGlass" cx="180" cy="156" r="34" fill="url(#lensGrad)" />
+          <circle id="lensGlint" cx="168" cy="144" r="9" fill="rgba(255,255,255,0.45)" />
+
+          <!-- Privacy Shutter -->
+          <rect id="privacyShutter" x="128" y="104" width="104" height="0" rx="22" fill="#2c2f33" style="transition: height 0.35s ease;" />
+
+          <!-- Status LED & IR Ring -->
+          <circle id="statusLed" cx="180" cy="86" r="5" fill="#22c55e" />
+          <circle id="irDotLeft" cx="146" cy="96" r="3" fill="#2a2d30" />
+          <circle id="irDotRight" cx="214" cy="96" r="3" fill="#2a2d30" />
+
+          <!-- Secondary PIR Sensor -->
+          <circle cx="180" cy="252" r="14" fill="#25272a" />
+          <circle cx="180" cy="252" r="6" fill="#0d0e10" />
+
+          <!-- Branding -->
+          <text x="180" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#6b6560" letter-spacing="1.5">V PLUS</text>
+
+          <defs>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e9e7e4" />
+              <stop offset="45%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#d8d4cf" />
+            </linearGradient>
+            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b9096" />
+              <stop offset="50%" stop-color="#e2e6e9" />
+              <stop offset="100%" stop-color="#7f848a" />
+            </linearGradient>
+            <radialGradient id="lensGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#3b5169" />
+              <stop offset="55%" stop-color="#14181e" />
+              <stop offset="100%" stop-color="#050608" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="cam-controls">
+          <button class="filter-btn active" data-cam-mode="day">Studio Day</button>
+          <button class="filter-btn" data-cam-mode="night">IR Night</button>
+          <button class="filter-btn" data-cam-mode="privacy">Privacy Shutter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="icon-strip">
+      <div class="feature-item"><i data-lucide="smartphone"></i><span>Mobile App</span></div>
+      <div class="feature-item"><i data-lucide="cloud"></i><span>Cloud Backup</span></div>
+      <div class="feature-item"><i data-lucide="moon"></i><span>IR Night Mode</span></div>
+      <div class="feature-item"><i data-lucide="mic"></i><span>Two-Way Audio</span></div>
+      <div class="feature-item"><i data-lucide="activity"></i><span>Motion Zones</span></div>
+      <div class="feature-item"><i data-lucide="play-circle"></i><span>Live Stream</span></div>
+    </div>
+
+    <div class="bottom-cta-row">
+      <span style="font-size: 0.85rem; color: var(--ink-muted);">© 2026 V Plus Solutions. All rights reserved.</span>
+      <div class="cta-group">
+        <a href="products.html" class="btn-pill btn-light">View Products</a>
+        <a href="contact.html" class="btn-pill btn-dark">Get a Quote</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+  <script src="js/main.js"></script>
+</body>
+</html>
